@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.hero-section {
+    position: relative;
+    min-height: 100vh; /* სიმაღლე ყოველთვის 100% */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    
+    /* ფონი */
+    background-image: url('download.jfif'); 
+    background-size: cover; /* ფონი ყოველთვის ავსებს ეკრანს */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2); /* მსუბუქი ფენა ტექსტის კითხვადობისთვის */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.title {
+    font-size: clamp(2rem, 5vw, 4rem); /* ზომა იცვლება ეკრანის მიხედვით */
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* საძიებო ზოლის რესპონსივი */
+.search-bar-container {
+    background: white;
+    padding: 10px 10px 10px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    flex-wrap: wrap; /* მობილურზე რომ ჩამოიშალოს */
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 10px 0;
+}
+
+.or-divider {
+    color: #999;
+    margin: 0 15px;
+}
+
+.upload-section {
+    display: flex;
+    align-items: center;
+}
+
+.upload-text {
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.upload-circle {
+    background-color: #0071e3;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* მობილური ტელეფონებისთვის */
+@media (max-width: 600px) {
+    .search-bar-container {
+        border-radius: 20px;
+        justify-content: center;
+    }
+    
+    .search-input {
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 10px;
+    }
+    
+    .or-divider {
+        display: none; /* მობილურზე 'ან' აღარ გვჭირდება */
+    }
+}
